@@ -4,12 +4,10 @@ using UnityEngine.UI;
 
 public class CityUpgradePanel : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI clickRate;
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI growRate;
     [SerializeField] private TextMeshProUGUI spreadRate;
    
-    [SerializeField] private TextMeshProUGUI clickRateCost;
     [SerializeField] private TextMeshProUGUI growRateCost;
     [SerializeField] private TextMeshProUGUI spreadRateCost;
 
@@ -24,11 +22,9 @@ public class CityUpgradePanel : MonoBehaviour
         currentNode = node;
 
         nameText.text = data.name;
-        clickRate.text = data.clickRate.ToString();
         growRate.text = data.growRate.ToString();
         spreadRate.text = data.spreadRate.ToString();
 
-        clickRateCost.text = ReturnString(Stat.ClickRate);
         growRateCost.text = ReturnString(Stat.GrowRate);
         spreadRateCost.text = ReturnString(Stat.SpreadRate);
 

@@ -8,14 +8,10 @@ public struct NodeData
     public string name;
     public float growRate;
     public float spreadRate;
-    public float dropRate;
-    public int clickRate;
     public void SetData()
     {
-        clickRate = 1;
         growRate = 0f;
         spreadRate = 0f;
-        dropRate = 0f;
     }
 }
 
@@ -27,7 +23,7 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
     public int numOfPeople = 10000;
     [Range(0f, 1f)] public float chaos;
-
+    public float dropRate = 0.3f;
 
     // internal float so slow rates still accumulate
     float affected = 0f;
@@ -82,8 +78,8 @@ public class Node : MonoBehaviour, IPointerClickHandler
         }
         else if(e.button == PointerEventData.InputButton.Left)
         {
-            gameManager.AddPoints(nodeData.clickRate);
-            affected += nodeData.clickRate;
+            gameManager.Click();
+            affected += gameManager.clickRate;
         }
     }
 
@@ -128,8 +124,6 @@ public class Node : MonoBehaviour, IPointerClickHandler
     {
         nodeData.growRate = upgradeTable.GetValue(Stat.GrowRate, levels[(int)Stat.GrowRate]);
         nodeData.spreadRate = upgradeTable.GetValue(Stat.SpreadRate, levels[(int)Stat.SpreadRate]);
-        nodeData.dropRate = upgradeTable.GetValue(Stat.PointsGain, levels[(int)Stat.PointsGain]);
-        nodeData.clickRate = Mathf.RoundToInt(upgradeTable.GetValue(Stat.ClickRate, levels[(int)Stat.ClickRate]));
     }
 
     public void Tick()
@@ -141,7 +135,7 @@ public class Node : MonoBehaviour, IPointerClickHandler
             n.incomingChaos += affected * nodeData.spreadRate;
         }
 
-        pointsTreahshold += nodeData.dropRate;
+        pointsTreahshold += dropRate;
         
     }
 

@@ -16,7 +16,6 @@ public enum Stat
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
-    private float count = 0;
     [SerializeField] private Button pause;
     [SerializeField] private TextMeshProUGUI upText;
     public GameObject upgradePointPrefab;
@@ -32,6 +31,8 @@ public class GameManager : MonoBehaviour
     private Node currentNode = null;
 
     //Clicker
+    public int clickRate = 1;
+    private float count = 0;
 
     private void Awake()
     {
@@ -57,6 +58,11 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    public void Click()
+    {
+        count += clickRate;
+        UpdateUI();
+    }
     private void UpdateUI()
     {
         upText.text = "Points: " + Mathf.FloorToInt(count);
