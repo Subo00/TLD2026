@@ -128,7 +128,17 @@ MonoBehaviour:
   chaos: 0
   dropRate: 0.3
   upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}
-  messages: []
+  messages:
+  - "EUROVISIONLAND BLOCKADE! Pullout announces Eurovisionland\u2019s plot to completely
+    block exclave"
+  - 'BLOCK AND FIND OUT: Cyberia may need to respond to blockade attempts with nuclear
+    reaction, says Pullout'
+  - "The Angel Newspaper: Macaroni of Eurovisionland rebukes Pullout\u2019s \u2018crude
+    disinformation\u2019 over supposed enclave plot"
+  - "NOT-U INVOLVED? NOT-U prepares to infiltrate Cyberia in response to Pullout\u2019s
+    nuclear threats"
+  - 'EVobservation Journalism: Evidence of Pullout using the exclave for anti-NOT-U
+    scare stories'
   renderers: []
   calmColor: {r: 1, g: 1, b: 1, a: 1}
   chaosColor: {r: 1, g: 0, b: 0, a: 1}

@@ -127,7 +127,14 @@ MonoBehaviour:
   chaos: 0
   dropRate: 0.3
   upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}
-  messages: []
+  messages:
+  - LOVER OR SPY? The Firewall Commune uses cyber-honeytrap to hijack company source
+    code, leaves The Eagle Republic defenseless
+  - AI LOVER SPIES! Company hack means your robot lover may be a spy for the state
+  - 'Chasm News: Fake AI dating profile incident scam, not state operation'
+  - BECOMING COMMUNESE? Company mandates compulsory chips enforcing mandatory social
+    credit score across the globe
+  - 'AV Fact Check: Claim ''compulsory social credit'' points needed globally disproven'
   renderers: []
   calmColor: {r: 1, g: 1, b: 1, a: 1}
   chaosColor: {r: 1, g: 0, b: 0, a: 1}

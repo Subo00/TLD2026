@@ -126,7 +126,17 @@ MonoBehaviour:
   chaos: 0
   dropRate: 0.3
   upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}
-  messages: []
+  messages:
+  - 'DIRE STRAITS: High Atolla loses keys to the Gays of Hummus, blocking global
+    trade'
+  - HUMMUS DOES NOT EXIST! How the Habibistan Waterway was fabricated all along to
+    control the international energy market
+  - 'Fact Globe News: No evidence Habibistan limited Gays of Hummus passage to only
+    four countries'
+  - 'STRAIT NUCLEAR: High Atolla responds to Hummus crisis by completing nuclear
+    weapon production, says he is ready to use them'
+  - "TruthCheck.org: Assessment of The Eagle Republic\u2019s claims on Habibistan\u2019s
+    nuclear and missile capabilities finds no evidence of nuclear weapon completion "
   renderers: []
   calmColor: {r: 1, g: 1, b: 1, a: 1}
   chaosColor: {r: 1, g: 0, b: 0, a: 1}

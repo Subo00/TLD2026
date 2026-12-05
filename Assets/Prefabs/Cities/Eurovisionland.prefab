@@ -128,9 +128,16 @@ MonoBehaviour:
   dropRate: 0.3
   upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}
   messages:
-  - One
-  - Two
-  - Three
+  - "\u201CBISMILLAH\u201D EUROVISIONLAND: Peaceful student protests infiltrated
+    by Habibis terrorizing locals, marked by slogan \u201CBismillah, c'est les t\xE9n\xE8bres\u201D "
+  - 'CIVIL WAR? Protests have erupted into severe violence as tanks take to the streets
+    of Eurovisionland '
+  - 'Rooters News Agency: Covert Cyberian network exploited Eurovisionland riots
+    on social media, report says'
+  - END OF EUROVISIONLAND? Habibi protesters take over Eurovisionland, threatening
+    to melt Baguette Spire to erect moon and star in its place
+  - 'The Rinsington Times: Viral image of protesters outside the Baguette Spire is
+    AI-generated'
   renderers: []
   calmColor: {r: 1, g: 1, b: 1, a: 1}
   chaosColor: {r: 1, g: 0, b: 0, a: 1}

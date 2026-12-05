@@ -126,7 +126,18 @@ MonoBehaviour:
   chaos: 0
   dropRate: 0.3
   upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}
-  messages: []
+  messages:
+  - "TARIFFS FOR TAPWATER: His Orange Magasty to enforce 250% tariff on The Firewall
+    Commune, accusing them of putting feminine hormones in The Eagle Republic\u2019s
+    drinking water"
+  - "NO DRINKING WATER: \u201CCowardly Communese refuse to accept requests!\u201D
+    says His Orange Magasty, drinking water to only be available on islands "
+  - 'Politichecker News Organization: No evidence that the water supply is causing
+    more kids to identify as transgender'
+  - "IT WAS HABIBISTAN ALL ALONG: \u201CWoman-hating Habibis are starting a war by
+    turning our boys into girls; we will respond with force!\u201D exclaims His Orange
+    Magasty"
+  - "AV Fact Check: \u201CHis Orange Magasty's trade theories don't hold water\u201D "
   renderers: []
   calmColor: {r: 1, g: 1, b: 1, a: 1}
   chaosColor: {r: 1, g: 0, b: 0, a: 1}
