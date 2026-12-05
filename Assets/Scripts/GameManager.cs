@@ -53,14 +53,14 @@ public class GameManager : MonoBehaviour
         buttonSpreadRate.onClick.AddListener(() => UpgradeStat(Stat.SpreadRate));
         buttonPointsGain.onClick.AddListener(() => UpgradeStat(Stat.PointsGain));
 
-        clickRate = Fib(currentClickLevel);
+        clickRate = currentClickLevel;//Fib(currentClickLevel);
     }
 
     public void UpgradeClick()
     {
-        count -= Mathf.Pow(currentClickLevel,2);
+        count -= Mathf.Pow(2, currentClickLevel);
         currentClickLevel++;
-        clickRate = Fib(currentClickLevel);
+        clickRate = currentClickLevel;// Fib(currentClickLevel);
         UpdateUI();
 
     }
@@ -79,8 +79,8 @@ public class GameManager : MonoBehaviour
     private void UpdateUI()
     {
         upText.text = "Points: " + Mathf.FloorToInt(count);
-        buttonUpgradeClick.enabled = count >= Mathf.Pow(currentClickLevel, 2);
-        UpgradeText.text = "Points per Click: " + clickRate;
+        buttonUpgradeClick.gameObject.SetActive( count >= Mathf.Pow(2, currentClickLevel));
+        UpgradeText.text = "Social Media Shares: " + clickRate;
     }
 
     public int GetPoints() { return Mathf.FloorToInt(count); }
