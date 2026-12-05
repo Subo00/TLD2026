@@ -169,8 +169,8 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
         chaos = affected / numOfPeople;
         UpdateColor();
-        Debug.Log("Affected " + affected);
-        Debug.Log("chaos " + chaos);
+        //Debug.Log("Affected " + affected);
+        //Debug.Log("chaos " + chaos);
 
         if(chaos >= 0.2f*(chaosStage + 1))
         {

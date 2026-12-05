@@ -27,7 +27,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Button buttonGrowRate;
     [SerializeField] private Button buttonConstGrowRate;
     [SerializeField] private Button buttonSpreadRate;
-    [SerializeField] private Button buttonConstSpreadRate;
     [SerializeField] private Button buttonPointsGain;
     //[SerializeField] private Button buttonUndectabilityRate;
     private Node currentNode = null;
@@ -46,7 +45,6 @@ public class GameManager : MonoBehaviour
     {
         pause.onClick.AddListener(PauseGame);
         buttonConstGrowRate.onClick.AddListener(() => UpgradeStat(Stat.ClickRate));
-        buttonConstSpreadRate.onClick.AddListener(() => UpgradeStat(Stat.ConstSpreadRate));
 
         buttonGrowRate.onClick.AddListener(() => UpgradeStat(Stat.GrowRate));
         buttonSpreadRate.onClick.AddListener(() => UpgradeStat(Stat.SpreadRate));
@@ -90,7 +88,6 @@ public class GameManager : MonoBehaviour
     {
         UpgradesPanel.SetActive(true);
         UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(node);
-        pause.enabled = false;
         currentNode = node;
         EnableButtons();
         SetPause(true);
@@ -100,7 +97,6 @@ public class GameManager : MonoBehaviour
     {
         buttonGrowRate.enabled = currentNode.CanUpgrade(Stat.GrowRate);
         buttonConstGrowRate.enabled = currentNode.CanUpgrade(Stat.ClickRate);
-        buttonConstSpreadRate.enabled = currentNode.CanUpgrade(Stat.ConstSpreadRate);
         buttonPointsGain.enabled = currentNode.CanUpgrade(Stat.PointsGain);
         buttonSpreadRate.enabled = currentNode.CanUpgrade(Stat.SpreadRate);
     }

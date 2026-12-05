@@ -8,12 +8,10 @@ public class CityUpgradePanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI growRate;
     [SerializeField] private TextMeshProUGUI spreadRate;
-    [SerializeField] private TextMeshProUGUI pointsGain;
    
     [SerializeField] private TextMeshProUGUI clickRateCost;
     [SerializeField] private TextMeshProUGUI growRateCost;
     [SerializeField] private TextMeshProUGUI spreadRateCost;
-    [SerializeField] private TextMeshProUGUI pointsGainCost;
 
     [SerializeField] private Slider slider;
     Node currentNode = null;
@@ -29,12 +27,10 @@ public class CityUpgradePanel : MonoBehaviour
         clickRate.text = data.clickRate.ToString();
         growRate.text = data.growRate.ToString();
         spreadRate.text = data.spreadRate.ToString();
-        pointsGain.text = data.dropRate.ToString();
 
         clickRateCost.text = ReturnString(Stat.ClickRate);
         growRateCost.text = ReturnString(Stat.GrowRate);
         spreadRateCost.text = ReturnString(Stat.SpreadRate);
-        pointsGainCost.text = ReturnString(Stat.PointsGain);
 
         slider.value = node.chaos;
     }
