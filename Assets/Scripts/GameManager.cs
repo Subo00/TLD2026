@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public enum Stat
 {
-    ConstGrowRate,
+    ClickRate,
     ConstSpreadRate,
     GrowRate,
     SpreadRate,
@@ -16,7 +16,7 @@ public enum Stat
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
-    private int upgradePoints = 0;
+    private float count = 0;
     [SerializeField] private Button pause;
     [SerializeField] private TextMeshProUGUI upText;
     public GameObject upgradePointPrefab;
@@ -31,6 +31,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Button buttonPointsGain;
     //[SerializeField] private Button buttonUndectabilityRate;
     private Node currentNode = null;
+
+    //Clicker
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -38,10 +41,11 @@ public class GameManager : MonoBehaviour
     }
 
 
+
     private void Start()
     {
         pause.onClick.AddListener(PauseGame);
-        buttonConstGrowRate.onClick.AddListener(() => UpgradeStat(Stat.ConstGrowRate));
+        buttonConstGrowRate.onClick.AddListener(() => UpgradeStat(Stat.ClickRate));
         buttonConstSpreadRate.onClick.AddListener(() => UpgradeStat(Stat.ConstSpreadRate));
 
         buttonGrowRate.onClick.AddListener(() => UpgradeStat(Stat.GrowRate));
@@ -49,17 +53,22 @@ public class GameManager : MonoBehaviour
         buttonPointsGain.onClick.AddListener(() => UpgradeStat(Stat.PointsGain));
     }
 
-    public void AddPoints()
+    public void AddPoints(float value =1f)
     {
-        upgradePoints++;
-        upText.text = "Upgrade Points: " + upgradePoints;
+        count += value;
+        UpdateUI();
     }
 
-    public int GetPoints() { return upgradePoints; }
+    private void UpdateUI()
+    {
+        upText.text = "Points: " + Mathf.FloorToInt(count);
+    }
+
+    public int GetPoints() { return Mathf.FloorToInt(count); }
     public void RemovePoints(int value)
     {
-        upgradePoints -= value;
-        upText.text = "Upgrade Points: " + upgradePoints;
+        count -= value;
+        UpdateUI();
     }
 
     public void PauseGame()
@@ -90,7 +99,7 @@ public class GameManager : MonoBehaviour
     private void EnableButtons()
     {
         buttonGrowRate.enabled = currentNode.CanUpgrade(Stat.GrowRate);
-        buttonConstGrowRate.enabled = currentNode.CanUpgrade(Stat.ConstGrowRate);
+        buttonConstGrowRate.enabled = currentNode.CanUpgrade(Stat.ClickRate);
         buttonConstSpreadRate.enabled = currentNode.CanUpgrade(Stat.ConstSpreadRate);
         buttonPointsGain.enabled = currentNode.CanUpgrade(Stat.PointsGain);
         buttonSpreadRate.enabled = currentNode.CanUpgrade(Stat.SpreadRate);

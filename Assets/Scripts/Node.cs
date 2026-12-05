@@ -8,18 +8,14 @@ public struct NodeData
     public string name;
     public float growRate;
     public float spreadRate;
-    public int constSpreadRate;
-    public float pointsGain;
-    public float undectabilityRate;
-    public int constGrowRate;
+    public float dropRate;
+    public int clickRate;
     public void SetData()
     {
-        constGrowRate = 0;
+        clickRate = 1;
         growRate = 0f;
         spreadRate = 0f;
-        pointsGain = 0f;
-        undectabilityRate = 0f;
-        constSpreadRate = 0;
+        dropRate = 0f;
     }
 }
 
@@ -32,24 +28,18 @@ public class Node : MonoBehaviour, IPointerClickHandler
     public int numOfPeople = 10000;
     [Range(0f, 1f)] public float chaos;
 
-    public int constTruthRate = 2;
-    public float truthRate = 0.03f;
-    public float noticeThreshold = 0.2f;
-    [Min(0.1f)] public float growthCurve = 1f;   // p: <1 front-loaded, >1 back-loaded
 
     // internal float so slow rates still accumulate
-    float affected;
-    float pending;                                
-    int dangerLevel;
-    float pointsTreahshold;
+    float affected = 0f;
+    float incomingChaos = 0f;
+    float pointsTreahshold = 0f;
+    float grow = 0f;
     GameManager gameManager;
 
     public UpgradeTable upgradeTable;   // same asset on every node (or a variant)
     int[] levels;                       // one entry per Stat, stays with the node
 
-    public int numOfAffectedPepole => Mathf.FloorToInt(affected);
-    public int DangerLevel => dangerLevel;
-    float SusceptibleFraction => Mathf.Clamp01((numOfPeople - affected) / numOfPeople);
+    public int numOfAffectedPeople => Mathf.FloorToInt(affected);
 
     //messages
     int chaosStage = 0;
@@ -79,24 +69,27 @@ public class Node : MonoBehaviour, IPointerClickHandler
     {
         gameManager = GameManager.Instance;
         nodeData.SetData();
+        RefreshData();
         nodeData.name = gameObject.name;
     }
 
     public void OnPointerClick(PointerEventData e)
     {
     
-        if (!Simulation.Instance.gameStarted)
+        if(e.button == PointerEventData.InputButton.Right)
         {
-            SetStartingNode();
-            Simulation.Instance.gameStarted = true;
-        }
-        else
             gameManager.ShowNodePanel(this);
+        }
+        else if(e.button == PointerEventData.InputButton.Left)
+        {
+            gameManager.AddPoints(nodeData.clickRate);
+            affected += nodeData.clickRate;
+        }
     }
 
     void SetStartingNode()
     {
-        levels[(int)Stat.ConstGrowRate] = 1;
+        levels[(int)Stat.ClickRate] = 1;
         levels[(int)Stat.GrowRate] = 1;
         levels[(int)Stat.Undetectability] = 1;
         levels[(int)Stat.PointsGain] = 1;
@@ -135,45 +128,21 @@ public class Node : MonoBehaviour, IPointerClickHandler
     {
         nodeData.growRate = upgradeTable.GetValue(Stat.GrowRate, levels[(int)Stat.GrowRate]);
         nodeData.spreadRate = upgradeTable.GetValue(Stat.SpreadRate, levels[(int)Stat.SpreadRate]);
-        nodeData.constSpreadRate = Mathf.RoundToInt(upgradeTable.GetValue(Stat.ConstSpreadRate, levels[(int)Stat.ConstSpreadRate]));
-        nodeData.pointsGain = upgradeTable.GetValue(Stat.PointsGain, levels[(int)Stat.PointsGain]);
-        nodeData.undectabilityRate = upgradeTable.GetValue(Stat.Undetectability, levels[(int)Stat.Undetectability]);
-        nodeData.constGrowRate = Mathf.RoundToInt(upgradeTable.GetValue(Stat.ConstGrowRate, levels[(int)Stat.ConstGrowRate]));
+        nodeData.dropRate = upgradeTable.GetValue(Stat.PointsGain, levels[(int)Stat.PointsGain]);
+        nodeData.clickRate = Mathf.RoundToInt(upgradeTable.GetValue(Stat.ClickRate, levels[(int)Stat.ClickRate]));
     }
 
     public void Tick()
     {
-        float sus = SusceptibleFraction;
-
-        // chaos growth: flat part + non-linear part
-        float grow = (nodeData.constGrowRate + nodeData.growRate * affected) * Mathf.Pow(sus, growthCurve);
-
-        // truth: nothing until danger >= 1, then scaled by danger
-        float truth = 0f;
-        if (dangerLevel > 0)
+        grow = affected * nodeData.growRate;
+        
+        foreach(var n in neighbors)
         {
-            float strength = Mathf.Max(0f, truthRate - nodeData.undectabilityRate);
-            truth = dangerLevel * (constTruthRate + strength * affected);
+            n.incomingChaos += affected * nodeData.spreadRate;
         }
 
-        pending += grow;
-        pending -= Mathf.Min(truth, affected);   // can't remove more than exist
-
-        // spread only if we have anything to spread
-        if (affected > 0f)
-        {
-            float outflow = nodeData.constSpreadRate + nodeData.spreadRate * affected;
-            foreach (var n in neighbors)
-                n.pending += outflow * n.SusceptibleFraction;
-        }
-
-        pointsTreahshold += nodeData.pointsGain;
-
-        if (chaos > (noticeThreshold + nodeData.undectabilityRate) * (dangerLevel + 1))
-        {
-            dangerLevel++;
-            Simulation.Instance.panicStarted = true;
-        }
+        pointsTreahshold += nodeData.dropRate;
+        
     }
 
     void UpdateColor()
@@ -186,14 +155,24 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
     public void Apply()
     {
-        affected = Mathf.Clamp(affected + pending, 0f, numOfPeople);
-        pending = 0f;
+
+        gameManager.AddPoints(grow);
+        gameManager.AddPoints(incomingChaos);
+
+
+        affected += grow;
+        affected += incomingChaos;
+        affected = Mathf.Clamp(affected, 0f, numOfPeople);
+
+        grow = 0f;
+        incomingChaos = 0f;
 
         chaos = affected / numOfPeople;
         UpdateColor();
         Debug.Log("Affected " + affected);
+        Debug.Log("chaos " + chaos);
 
-        if(chaos >= 0.3f*(chaosStage + 1))
+        if(chaos >= 0.2f*(chaosStage + 1))
         {
             UIMessageHandler.Instance.ShowMessage(messages[chaosStage]);
             chaosStage++;
