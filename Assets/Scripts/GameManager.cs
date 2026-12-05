@@ -80,7 +80,7 @@ public class GameManager : MonoBehaviour
     public void ShowNodeStats(Node node)
     {
         UpgradesPanel.SetActive(true);
-        UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(node.nodeData);
+        UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(node);
         pause.enabled = false;
         currentNode = node;
         Time.timeScale = 0f;
@@ -93,6 +93,7 @@ public class GameManager : MonoBehaviour
         buttonConstGrowRate.enabled = currentNode.CanUpgrade(Stat.ConstGrowRate);
         buttonConstSpreadRate.enabled = currentNode.CanUpgrade(Stat.ConstSpreadRate);
         buttonPointsGain.enabled = currentNode.CanUpgrade(Stat.PointsGain);
+        buttonSpreadRate.enabled = currentNode.CanUpgrade(Stat.SpreadRate);
     }
 
     public void ClosePanel()
@@ -106,7 +107,7 @@ public class GameManager : MonoBehaviour
     public void UpgradeStat(Stat type)
     {
         currentNode.TryUpgrade(type);
-        UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(currentNode.nodeData);
+        UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(currentNode);
         EnableButtons();
     }
 }
