@@ -3,7 +3,12 @@ guid: a3e846bee4c53ce47aec31a3257957e7
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Continents
+    second: {fileID: 2100000, guid: 994d228afd1b93443b1adc043e00091b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
