@@ -1,11 +1,17 @@
 using System.Linq;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 
 
 public class Simulation : MonoBehaviour
 {
     public static Simulation Instance;
+
+    [SerializeField] GameObject endScreen;
+    
     public Node[] nodes;
     public float tickInterval = 0.5f;
     float timer;
@@ -20,6 +26,7 @@ public class Simulation : MonoBehaviour
     public bool gameStarted = false;
     public bool panicStarted = false;
 
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -27,8 +34,14 @@ public class Simulation : MonoBehaviour
 
         nodes = FindObjectsByType<Node>(FindObjectsSortMode.None);
     }
-    //void Start() => nodes[0].Seed(0.05f);
 
+    private void Start()
+    {
+        Button[] buttons = new Button[2];
+        buttons = endScreen.GetComponentsInChildren<Button>();
+        buttons[0].onClick.AddListener(() => SceneController.Instance.LoadStartMenu());
+        buttons[1].onClick.AddListener(() => SceneController.Instance.LoadScene(SceneController.Instance.GetCurrentSceneName()));
+    }
     void Update()
     {
         timer += Time.deltaTime;
@@ -45,7 +58,15 @@ public class Simulation : MonoBehaviour
     {
         chaos = nodes.Average(n => n.chaos);
 
-        if (chaos >= chaosGoal) { Debug.Log("YOU WIN!!!!!!"); }
-        if (panicStarted && chaos < 0.01f) { Debug.Log("YOU LOSE!!!!!!"); }
+        if (chaos >= chaosGoal) EndMessage(true);
+        if (panicStarted && chaos < 0.04f) EndMessage(false);
+    }
+
+    private void EndMessage(bool isWin)
+    {
+        endScreen.gameObject.SetActive(true);
+        Time.timeScale = 0f;
+        endScreen.GetComponentInChildren<TextMeshProUGUI>().text = isWin ? "You win!" : "You lose!";
+
     }
 }

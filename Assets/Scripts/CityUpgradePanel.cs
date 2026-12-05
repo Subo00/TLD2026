@@ -1,9 +1,10 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class CityUpgradePanel : MonoBehaviour
 {
+    [SerializeField] private TextMeshProUGUI constGrowRate;
+    [SerializeField] private TextMeshProUGUI constSpreadRate;
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI growRate;
     [SerializeField] private TextMeshProUGUI spreadRate;
@@ -12,9 +13,12 @@ public class CityUpgradePanel : MonoBehaviour
 
 
 
+
     public void UpdatePanel(NodeData data)
     {
         nameText.text = data.name;
+        constGrowRate.text = data.constGrowRate.ToString();
+        constSpreadRate.text = data.constSpreadRate.ToString();
         growRate.text = data.growRate.ToString();
         spreadRate.text = data.spreadRate.ToString();
         pointsGain.text = data.pointsGain.ToString();

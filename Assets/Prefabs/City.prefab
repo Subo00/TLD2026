@@ -118,7 +118,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22edb7ca715267b46b1d7dc95b9efce2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  infection: 0
-  spreadRate: 0.1
   neighbors: []
-  renderers: []
+  numOfPeople: 10000
+  chaos: 0
+  constTruthRate: 2
+  truthRate: 0.03
+  noticeThreshold: 0.2
+  growthCurve: 1
+  upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}

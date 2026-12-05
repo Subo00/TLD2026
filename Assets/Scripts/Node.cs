@@ -1,7 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-
+using Random = UnityEngine.Random;
 public struct NodeData
 {
     public string name;
@@ -32,20 +33,45 @@ public class Node : MonoBehaviour, IPointerClickHandler
     [Range(0f, 1f)] public float chaos;
 
     public int constTruthRate = 2;
-    public float truthRate = 0.003f;
+    public float truthRate = 0.03f;
     public float noticeThreshold = 0.2f;
     [Min(0.1f)] public float growthCurve = 1f;   // p: <1 front-loaded, >1 back-loaded
 
     // internal float so slow rates still accumulate
     float affected;
-    float pending;                                // buffer for Tick -> Apply
+    float pending;                                
     int dangerLevel;
     float pointsTreahshold;
     GameManager gameManager;
 
+    public UpgradeTable upgradeTable;   // same asset on every node (or a variant)
+    int[] levels;                       // one entry per Stat, stays with the node
+
     public int numOfAffectedPepole => Mathf.FloorToInt(affected);
     public int DangerLevel => dangerLevel;
     float SusceptibleFraction => Mathf.Clamp01((numOfPeople - affected) / numOfPeople);
+
+
+
+    //Color changing
+    [SerializeField] Renderer[] renderers;
+    [SerializeField] Color calmColor = Color.white;
+    [SerializeField] Color chaosColor = Color.red;
+
+    MaterialPropertyBlock block;
+    static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    static readonly int ColorId = Shader.PropertyToID("_Color");
+
+
+
+    void Awake()
+    {
+        levels = new int[System.Enum.GetValues(typeof(Stat)).Length];
+
+        block = new MaterialPropertyBlock();
+        if (renderers == null || renderers.Length == 0)
+            renderers = GetComponentsInChildren<Renderer>();
+    }
 
     void Start()
     {
@@ -56,6 +82,7 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData e)
     {
+    
         if (!Simulation.Instance.gameStarted)
         {
             SetStartingNode();
@@ -67,11 +94,49 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
     void SetStartingNode()
     {
-        nodeData.constGrowRate = 1;
-        nodeData.growRate = 0.01f;
-        nodeData.spreadRate = 0.00f;
-        nodeData.undectabilityRate = 0.01f;
-        nodeData.pointsGain = 0.3f;
+        levels[(int)Stat.ConstGrowRate] = 1;
+        levels[(int)Stat.GrowRate] = 1;
+        levels[(int)Stat.Undetectability] = 1;
+        levels[(int)Stat.PointsGain] = 1;
+        levels[(int)Stat.ConstSpreadRate] = 1;
+        levels[(int)Stat.SpreadRate] = 1;
+        RefreshData();
+    }
+
+
+
+    public int GetLevel(Stat s) => levels[(int)s];
+
+    public int NextCost(Stat s) => upgradeTable.GetNextCost(s, levels[(int)s]);   // -1 = maxed
+
+    public bool CanUpgrade(Stat s)
+    {
+        int cost = NextCost(s);
+        if (cost < 0) return false;                                  // max level
+        if (gameManager.GetPoints() < cost) return false;          // can't afford
+        return true;
+    }
+
+    public bool TryUpgrade(Stat s)
+    {
+        int cost = NextCost(s);
+        if (cost < 0) return false;                                  // max level
+        if (gameManager.GetPoints() < cost) return false;          // can't afford
+
+        gameManager.RemovePoints(cost);
+        levels[(int)s]++;
+        RefreshData();
+        return true;
+    }
+
+    void RefreshData()
+    {
+        nodeData.growRate = upgradeTable.GetValue(Stat.GrowRate, levels[(int)Stat.GrowRate]);
+        nodeData.spreadRate = upgradeTable.GetValue(Stat.SpreadRate, levels[(int)Stat.SpreadRate]);
+        nodeData.constSpreadRate = Mathf.RoundToInt(upgradeTable.GetValue(Stat.ConstSpreadRate, levels[(int)Stat.ConstSpreadRate]));
+        nodeData.pointsGain = upgradeTable.GetValue(Stat.PointsGain, levels[(int)Stat.PointsGain]);
+        nodeData.undectabilityRate = upgradeTable.GetValue(Stat.Undetectability, levels[(int)Stat.Undetectability]);
+        nodeData.constGrowRate = Mathf.RoundToInt(upgradeTable.GetValue(Stat.ConstGrowRate, levels[(int)Stat.ConstGrowRate]));
     }
 
     public void Tick()
@@ -109,14 +174,23 @@ public class Node : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    void UpdateColor()
+    {
+        Color c = Color.Lerp(calmColor, chaosColor, chaos);
+        block.SetColor(BaseColorId, c);
+        block.SetColor(ColorId, c);
+        foreach (var r in renderers) r.SetPropertyBlock(block);
+    }
+
     public void Apply()
     {
         affected = Mathf.Clamp(affected + pending, 0f, numOfPeople);
         pending = 0f;
 
         chaos = affected / numOfPeople;
+        UpdateColor();
         Debug.Log("Affected " + affected);
-        if (pointsTreahshold > 1f)
+        while (pointsTreahshold > 1f)
         {
             pointsTreahshold -= 1f;
             DropPoint();

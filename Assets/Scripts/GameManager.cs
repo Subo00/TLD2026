@@ -3,7 +3,15 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public enum Upgradetype { GROW_RATE, SPREAD_RATE, POINTS_GAIN, UNDECTABILITY}
+public enum Stat
+{
+    ConstGrowRate,
+    ConstSpreadRate,
+    GrowRate,
+    SpreadRate,
+    PointsGain,
+    Undetectability
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -17,9 +25,11 @@ public class GameManager : MonoBehaviour
 
 
     [SerializeField] private Button buttonGrowRate;
-    [SerializeField] private Button buttonspreadRate;
+    [SerializeField] private Button buttonConstGrowRate;
+    [SerializeField] private Button buttonSpreadRate;
+    [SerializeField] private Button buttonConstSpreadRate;
     [SerializeField] private Button buttonPointsGain;
-    [SerializeField] private Button buttonUndectabilityRate;
+    //[SerializeField] private Button buttonUndectabilityRate;
     private Node currentNode = null;
     private void Awake()
     {
@@ -31,11 +41,24 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         pause.onClick.AddListener(PauseGame);
+        buttonConstGrowRate.onClick.AddListener(() => UpgradeStat(Stat.ConstGrowRate));
+        buttonConstSpreadRate.onClick.AddListener(() => UpgradeStat(Stat.ConstSpreadRate));
+
+        buttonGrowRate.onClick.AddListener(() => UpgradeStat(Stat.GrowRate));
+        buttonSpreadRate.onClick.AddListener(() => UpgradeStat(Stat.SpreadRate));
+        buttonPointsGain.onClick.AddListener(() => UpgradeStat(Stat.PointsGain));
     }
 
     public void AddPoints()
     {
         upgradePoints++;
+        upText.text = "Upgrade Points: " + upgradePoints;
+    }
+
+    public int GetPoints() { return upgradePoints; }
+    public void RemovePoints(int value)
+    {
+        upgradePoints -= value;
         upText.text = "Upgrade Points: " + upgradePoints;
     }
 
@@ -59,18 +82,31 @@ public class GameManager : MonoBehaviour
         UpgradesPanel.SetActive(true);
         UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(node.nodeData);
         pause.enabled = false;
+        currentNode = node;
         Time.timeScale = 0f;
+        EnableButtons();
+    }
+
+    private void EnableButtons()
+    {
+        buttonGrowRate.enabled = currentNode.CanUpgrade(Stat.GrowRate);
+        buttonConstGrowRate.enabled = currentNode.CanUpgrade(Stat.ConstGrowRate);
+        buttonConstSpreadRate.enabled = currentNode.CanUpgrade(Stat.ConstSpreadRate);
+        buttonPointsGain.enabled = currentNode.CanUpgrade(Stat.PointsGain);
     }
 
     public void ClosePanel()
     {
         UpgradesPanel.SetActive(false);
         pause.enabled = true;
+        currentNode = null;
         Time.timeScale = 1f;
     }
 
-    public void UpgradeStat(Upgradetype type)
+    public void UpgradeStat(Stat type)
     {
-        
+        currentNode.TryUpgrade(type);
+        UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(currentNode.nodeData);
+        EnableButtons();
     }
 }
