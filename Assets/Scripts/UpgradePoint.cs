@@ -21,7 +21,7 @@ public class UpgradePoint : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData e)
     {
-        GameManager.Instance.AddPoints();
+        GameManager.Instance.AddPoints(100);
         Destroy(this.gameObject);
     }
 

@@ -1,27 +1,22 @@
 using TMPro;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CityUpgradePanel : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI constGrowRate;
-    [SerializeField] private TextMeshProUGUI constSpreadRate;
+    [SerializeField] private TextMeshProUGUI clickRate;
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI growRate;
     [SerializeField] private TextMeshProUGUI spreadRate;
     [SerializeField] private TextMeshProUGUI pointsGain;
-    [SerializeField] private TextMeshProUGUI undectabilityRate;
    
-    [SerializeField] private TextMeshProUGUI constGrowRateCost;
-    [SerializeField] private TextMeshProUGUI constSpreadRateCost;
+    [SerializeField] private TextMeshProUGUI clickRateCost;
     [SerializeField] private TextMeshProUGUI growRateCost;
     [SerializeField] private TextMeshProUGUI spreadRateCost;
     [SerializeField] private TextMeshProUGUI pointsGainCost;
-    [SerializeField] private TextMeshProUGUI undectabilityRateCost;
 
+    [SerializeField] private Slider slider;
     Node currentNode = null;
-
-
 
 
 
@@ -31,19 +26,17 @@ public class CityUpgradePanel : MonoBehaviour
         currentNode = node;
 
         nameText.text = data.name;
-        constGrowRate.text = data.constGrowRate.ToString();
-        constSpreadRate.text = data.constSpreadRate.ToString();
+        clickRate.text = data.clickRate.ToString();
         growRate.text = data.growRate.ToString();
         spreadRate.text = data.spreadRate.ToString();
-        pointsGain.text = data.pointsGain.ToString();
-        undectabilityRate.text = data.undectabilityRate.ToString();
+        pointsGain.text = data.dropRate.ToString();
 
-        constGrowRateCost.text = ReturnString(Stat.ConstGrowRate);
-        constSpreadRateCost.text = ReturnString(Stat.ConstSpreadRate);
+        clickRateCost.text = ReturnString(Stat.ClickRate);
         growRateCost.text = ReturnString(Stat.GrowRate);
         spreadRateCost.text = ReturnString(Stat.GrowRate);
         pointsGainCost.text = ReturnString(Stat.PointsGain);
 
+        slider.value = node.chaos;
     }
     
     private string ReturnString(Stat stat)
