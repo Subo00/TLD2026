@@ -77,14 +77,14 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void ShowNodeStats(Node node)
+    public void ShowNodePanel(Node node)
     {
         UpgradesPanel.SetActive(true);
         UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(node);
         pause.enabled = false;
         currentNode = node;
-        Time.timeScale = 0f;
         EnableButtons();
+        SetPause(true);
     }
 
     private void EnableButtons()
@@ -101,7 +101,14 @@ public class GameManager : MonoBehaviour
         UpgradesPanel.SetActive(false);
         pause.enabled = true;
         currentNode = null;
-        Time.timeScale = 1f;
+
+        SetPause(false);
+    }
+
+    public void SetPause(bool isPause)
+    {
+        Time.timeScale = isPause ? 0f : 1f;
+        pause.enabled = !isPause;
     }
 
     public void UpgradeStat(Stat type)
