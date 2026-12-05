@@ -51,7 +51,9 @@ public class Node : MonoBehaviour, IPointerClickHandler
     public int DangerLevel => dangerLevel;
     float SusceptibleFraction => Mathf.Clamp01((numOfPeople - affected) / numOfPeople);
 
-
+    //messages
+    int chaosStage = 0;
+    [SerializeField] private string[] messages;
 
     //Color changing
     [SerializeField] Renderer[] renderers;
@@ -89,7 +91,7 @@ public class Node : MonoBehaviour, IPointerClickHandler
             Simulation.Instance.gameStarted = true;
         }
         else
-            gameManager.ShowNodeStats(this);
+            gameManager.ShowNodePanel(this);
     }
 
     void SetStartingNode()
@@ -190,6 +192,13 @@ public class Node : MonoBehaviour, IPointerClickHandler
         chaos = affected / numOfPeople;
         UpdateColor();
         Debug.Log("Affected " + affected);
+
+        if(chaos >= 0.3f*(chaosStage + 1))
+        {
+            UIMessageHandler.Instance.ShowMessage(messages[chaosStage]);
+            chaosStage++;
+        }
+
         while (pointsTreahshold > 1f)
         {
             pointsTreahshold -= 1f;
