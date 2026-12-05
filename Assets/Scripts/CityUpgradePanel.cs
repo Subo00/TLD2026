@@ -33,7 +33,7 @@ public class CityUpgradePanel : MonoBehaviour
 
         clickRateCost.text = ReturnString(Stat.ClickRate);
         growRateCost.text = ReturnString(Stat.GrowRate);
-        spreadRateCost.text = ReturnString(Stat.GrowRate);
+        spreadRateCost.text = ReturnString(Stat.SpreadRate);
         pointsGainCost.text = ReturnString(Stat.PointsGain);
 
         slider.value = node.chaos;
