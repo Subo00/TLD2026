@@ -132,7 +132,7 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
                 
                 chaosStage++;
                 if (chaosStage == 3 || chaosStage == 5)
-                    constLoseRate++;
+                    constLoseRate += 3;
                 else if (chaosStage == 1 || chaosStage == 2 || chaosStage == 4)
                     perClick++;
 
@@ -185,10 +185,12 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
 
     void UpdateColor()
     {
+        if (renderers == null || renderers.Length == 0) return;
+
         Color c = Color.Lerp(calmColor, chaosColor, chaos);
         block.SetColor(BaseColorId, c);
         block.SetColor(ColorId, c);
-        foreach (var r in renderers) r.SetPropertyBlock(block);
+        renderers[0].SetPropertyBlock(block);
     }
 
     public void Apply()
