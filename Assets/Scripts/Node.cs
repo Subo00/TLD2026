@@ -18,7 +18,7 @@ public struct NodeData
 }
 
 [RequireComponent(typeof(Collider))]
-public class Node : MonoBehaviour, IPointerClickHandler
+public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public List<Node> neighbors = new();
     public NodeData nodeData;
@@ -53,7 +53,7 @@ public class Node : MonoBehaviour, IPointerClickHandler
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     static readonly int ColorId = Shader.PropertyToID("_Color");
 
-
+    private bool isLooping = false;
 
     void Awake()
     {
@@ -68,9 +68,24 @@ public class Node : MonoBehaviour, IPointerClickHandler
     {
         gameManager = GameManager.Instance;
         nodeData.SetData();
-        RefreshData();
+       // RefreshData();
         nodeData.name = gameObject.name;
     }
+
+
+    private void Update()
+    {
+        if (!isLooping) return;
+        Hover.Instance.Show(name, chaos);
+    }
+    //public void OnPointerEnter(PointerEventData e) => Hover.Instance.AAA(this.transform);
+    public void OnPointerEnter(PointerEventData e) => isLooping = true;
+    public void OnPointerExit(PointerEventData e)
+    { 
+        isLooping = false;
+        Hover.Instance.Hide();
+    }
+    private void OnDisable() => Hover.Instance?.Hide();
 
     public void OnPointerClick(PointerEventData e)
     {
@@ -90,6 +105,9 @@ public class Node : MonoBehaviour, IPointerClickHandler
             //Apply();
 
             affected += perClick;
+
+            affected = Mathf.Clamp(affected, 0f, numOfPeople);
+
             chaos = affected / numOfPeople;
             UpdateColor();
 
@@ -107,7 +125,6 @@ public class Node : MonoBehaviour, IPointerClickHandler
                 Debug.Log("chaos stage " + chaosStage);
             }
 
-            
         }
     }
 
