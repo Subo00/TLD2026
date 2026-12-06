@@ -568,7 +568,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.1730609, y: -28.5}
+  m_AnchoredPosition: {x: 1.1730609, y: -41.2}
   m_SizeDelta: {x: 39.9345, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5639025169900477085
@@ -5603,8 +5603,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -4.7396, y: -1.2566}
+  m_SizeDelta: {x: 133.6433, y: 123.4591}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8855838788931606594
 CanvasRenderer:
@@ -6400,9 +6400,7 @@ MonoBehaviour:
   tickInterval: 2
   chaos: 0
   chaosGoal: 0.8
-  order: 0
-  detectThreshold: 0.1
-  orderRate: 0.01
+  chaosCounter: 0
   gameStarted: 0
   panicStarted: 0
 --- !u!1 &7832401655651114490
@@ -6573,8 +6571,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 27.8}
-  m_SizeDelta: {x: 100, y: 62.1}
+  m_AnchoredPosition: {x: 0.9059, y: 12.406}
+  m_SizeDelta: {x: 105.2572, y: 103.29}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3256306359817320271
 CanvasRenderer:
@@ -6604,7 +6602,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: NEW TEXT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fe626387d9b25af44af41f11ac2944d2, type: 2}
   m_sharedMaterial: {fileID: -3835502547897277927, guid: fe626387d9b25af44af41f11ac2944d2, type: 2}
@@ -6631,12 +6629,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
+  m_fontSize: 15
   m_fontSizeBase: 10
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 15
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512

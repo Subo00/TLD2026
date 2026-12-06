@@ -110,8 +110,8 @@ Material:
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SpecularSize: 50
-    - _SpecularSpeed: 0.1
-    - _Specularthicknes: 0.9
+    - _SpecularSpeed: 0.2
+    - _Specularthicknes: 7
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
