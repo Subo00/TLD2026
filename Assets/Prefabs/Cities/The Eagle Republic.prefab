@@ -492,9 +492,15 @@ MonoBehaviour:
   neighbors:
   - {fileID: 0}
   - {fileID: 0}
-  numOfPeople: 10000
+  numOfPeople: 100
   chaos: 0
-  dropRate: 0.3
+  thresholdCheck:
+  - 0.1
+  - 0.3
+  - 0.5
+  - 0.7
+  - 1
+  - 1.5
   upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}
   messages:
   - "TARIFFS FOR TAPWATER: His Orange Magasty to enforce 250% tariff on The Firewall

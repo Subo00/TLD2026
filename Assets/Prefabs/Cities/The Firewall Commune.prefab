@@ -239,14 +239,19 @@ MonoBehaviour:
   neighbors:
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  numOfPeople: 10000
+  numOfPeople: 100
   chaos: 0
-  dropRate: 0.3
+  thresholdCheck:
+  - 0.1
+  - 0.3
+  - 0.5
+  - 0.7
+  - 1
+  - 1.5
   upgradeTable: {fileID: 11400000, guid: 863d1552a6eb44746a0e17cda1f774d3, type: 2}
   messages:
   - LOVER OR SPY? The Firewall Commune uses cyber-honeytrap to hijack company source
-    code, leaves The Eagle Republic defenseless
+    code, leaves The Eagle Republic defenseless [CLICKING GRANTS MORE POINTS]
   - AI LOVER SPIES! Company hack means your robot lover may be a spy for the state
   - 'Chasm News: Fake AI dating profile incident scam, not state operation'
   - BECOMING COMMUNESE? Company mandates compulsory chips enforcing mandatory social
@@ -267,6 +272,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7e9ce03d0823034687c65ff21985373, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  squishAmount: 0.026
-  recoverTime: 0.12
+  squishAmount: 0.02
+  recoverTime: 0.1
   keepVolume: 1

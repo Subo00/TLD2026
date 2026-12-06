@@ -25,20 +25,34 @@ MonoBehaviour:
       cost: 5
     - value: 40
       cost: 8
+    - value: 40
+      cost: 8
+    - value: 40
+      cost: 8
+    - value: 40
+      cost: 8
+    - value: 40
+      cost: 8
+    - value: 40
+      cost: 8
+    - value: 40
+      cost: 8
   - stat: 2
     levels:
     - value: 0
       cost: 1
-    - value: 0.01
+    - value: 0.5
+      cost: 100
+    - value: 1
+      cost: 200
+    - value: 2
+      cost: 500
+    - value: 4
+      cost: 750
+    - value: 7
       cost: 1000
-    - value: 0.02
-      cost: 5000
-    - value: 0.05
-      cost: 10000
-    - value: 0.1
-      cost: 20000
-    - value: 0.2
-      cost: 50000
+    - value: 10
+      cost: 1500
   - stat: 0
     levels:
     - value: 1
@@ -53,20 +67,6 @@ MonoBehaviour:
       cost: 1200
     - value: 6
       cost: 1500
-  - stat: 3
-    levels:
-    - value: 0
-      cost: 5
-    - value: 0.005
-      cost: 200
-    - value: 0.01
-      cost: 800
-    - value: 0.015
-      cost: 1200
-    - value: 0.02
-      cost: 2000
-    - value: 0.025
-      cost: 10000
   - stat: 1
     levels:
     - value: 1

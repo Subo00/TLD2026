@@ -18,10 +18,7 @@ public class Simulation : MonoBehaviour
 
     public float chaos;           
     public float chaosGoal = 0.8f;
-
-    public float order;
-    public float detectThreshold = 0.1f;
-    public float orderRate = 0.01f;
+    public int chaosCounter = 0;
 
     public bool gameStarted = false;
     public bool panicStarted = false;
@@ -45,19 +42,21 @@ public class Simulation : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
+
         if (timer < tickInterval) return;
         timer = 0f;
+        UpdateChaos();
+        Debug.Log("Global chaos: " + chaos);
 
         foreach (var n in nodes) n.Tick();
         foreach (var n in nodes) n.Apply();
-
-        UpdateChaos();
+        //UpdateChaos();
     }
 
     void UpdateChaos()
     {
         chaos = nodes.Average(n => n.chaos);
-
+        
         if (chaos >= chaosGoal) EndMessage(true);
         if (panicStarted && chaos < 0.04f) EndMessage(false);
     }
