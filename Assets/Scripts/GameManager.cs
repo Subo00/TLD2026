@@ -54,7 +54,6 @@ public class GameManager : MonoBehaviour
         buttonPointsGain.onClick.AddListener(() => UpgradeStat(Stat.PointsGain));
 
         clickRate = currentClickLevel;//Fib(currentClickLevel);
-        UpdateUI();
     }
 
     public void UpgradeClick()
@@ -62,34 +61,14 @@ public class GameManager : MonoBehaviour
         count -= Mathf.Pow(2, currentClickLevel);
         currentClickLevel++;
         clickRate = currentClickLevel;// Fib(currentClickLevel);
-        UpdateUI();
 
     }
 
-    public void AddPoints(float value =1f)
-    {
-        count += value;
-        UpdateUI();
-    }
 
-    public void Click()
-    {
-        count += clickRate;
-        UpdateUI();
-    }
-    private void UpdateUI()
-    {
-        upText.text = "Points: " + Mathf.FloorToInt(count);
-        buttonUpgradeClick.gameObject.SetActive( count >= Mathf.Pow(2, currentClickLevel));
-        UpgradeText.text = "Social Media Shares: " + clickRate;
-    }
+
 
     public int GetPoints() { return Mathf.FloorToInt(count); }
-    public void RemovePoints(int value)
-    {
-        count -= value;
-        UpdateUI();
-    }
+  
 
     public void PauseGame()
     {
@@ -140,7 +119,6 @@ public class GameManager : MonoBehaviour
 
     public void UpgradeStat(Stat type)
     {
-        currentNode.TryUpgrade(type);
         UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(currentNode);
         EnableButtons();
     }

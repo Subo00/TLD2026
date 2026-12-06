@@ -29,9 +29,6 @@ public class Node : MonoBehaviour, IPointerClickHandler
     public float[] thresholdCheck;
     // internal float so slow rates still accumulate
     float affected = 0f;
-    float incomingChaos = 0f;
-    float pointsTreahshold = 0f;
-    float grow = 0f;
     GameManager gameManager;
 
     float losePerTick = 0f;
@@ -139,17 +136,7 @@ public class Node : MonoBehaviour, IPointerClickHandler
         return true;
     }
 
-    public bool TryUpgrade(Stat s)
-    {
-        int cost = NextCost(s);
-        if (cost < 0) return false;                                  // max level
-        if (gameManager.GetPoints() < cost) return false;          // can't afford
-
-        gameManager.RemovePoints(cost);
-        levels[(int)s]++;
-        RefreshData();
-        return true;
-    }
+   
 
     void RefreshData()
     {
@@ -159,13 +146,7 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
     public void Tick()
     {
-        grow = gameManager.clickRate * nodeData.growRate;
         losePerTick = constLoseRate - protect;
-
-        foreach(var n in neighbors)
-        {
-            n.incomingChaos += gameManager.clickRate * nodeData.spreadRate;
-        }
 
         //pointsTreahshold += dropRate;
         
@@ -215,10 +196,5 @@ public class Node : MonoBehaviour, IPointerClickHandler
             if (n) Gizmos.DrawLine(transform.position, n.transform.position);
     }
 
-    public void DropPoint()
-    {
-        GameObject drop = Instantiate(gameManager.upgradePointPrefab, transform.position, Quaternion.identity);
-        Vector3 dir = new Vector3(Random.Range(-1f, 1f), 0.5f, Random.Range(-1f, 1f));
-        drop.GetComponent<UpgradePoint>().LaunchInDirection(dir, 3f);
-    }
+   
 }

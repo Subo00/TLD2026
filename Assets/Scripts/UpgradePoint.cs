@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Rigidbody))]
-public class UpgradePoint : MonoBehaviour, IPointerClickHandler
+public class UpgradePoint : MonoBehaviour/*, IPointerClickHandler*/
 {
-    [SerializeField] private float maxDuration = 6f;
+    /*[SerializeField] private float maxDuration = 6f;
     [SerializeField] float gravity = 9.81f;
     [SerializeField] bool alignToSurface = true;   // keeps the object's "up" pointing away from the planet
 
@@ -59,4 +59,5 @@ public class UpgradePoint : MonoBehaviour, IPointerClickHandler
             Debug.LogWarning("Item does not have a Rigidbody component.");
         }
     }
+    */
 }
