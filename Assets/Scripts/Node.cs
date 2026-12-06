@@ -93,10 +93,13 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
         if(e.button == PointerEventData.InputButton.Right)
         {
             //gameManager.ShowNodePanel(this);
-            if (Simulation.Instance.chaos >= 0.6f && chaos >= 0.9f)
-                protect = 2; 
-            else if (Simulation.Instance.chaos >= 0.4f && chaos >= 0.9f)
+            if (Simulation.Instance.chaos >= 0.4f && chaos >= 0.9f && protect == 0f)
                 protect = 1f;
+
+
+            if (Simulation.Instance.chaos >= 0.6f && chaos >= 0.95f && protect == 1f)
+                protect = 2; 
+            
             
         }
         else if(e.button == PointerEventData.InputButton.Left)
