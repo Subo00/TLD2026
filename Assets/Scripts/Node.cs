@@ -40,6 +40,8 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     private float perClick = 1f;
     public int numOfAffectedPeople => Mathf.FloorToInt(affected);
 
+    [SerializeField] private GameObject lokot;
+
     //messages
     int chaosStage = 0;
     [SerializeField] private string[] messages;
@@ -75,6 +77,15 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
 
     private void Update()
     {
+
+        if (Simulation.Instance.chaos >= 0.4f && chaos >= 0.9f && protect == 0f)
+            lokot.SetActive(true);
+        else if (Simulation.Instance.chaos >= 0.6f && chaos >= 0.95f && protect == 1f)
+            lokot.SetActive(true);
+        else
+            lokot.SetActive(false);
+
+
         if (!isLooping) return;
         Hover.Instance.Show(name, chaos);
     }
