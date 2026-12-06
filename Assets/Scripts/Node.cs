@@ -128,11 +128,11 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
     public void Tick()
     {
-        grow = affected * nodeData.growRate;
+        grow = gameManager.clickRate * nodeData.growRate;
         
         foreach(var n in neighbors)
         {
-            n.incomingChaos += affected * nodeData.spreadRate;
+            n.incomingChaos += gameManager.clickRate * nodeData.spreadRate;
         }
 
         pointsTreahshold += dropRate;

@@ -31,9 +31,11 @@ public class GameManager : MonoBehaviour
     private Node currentNode = null;
 
     //Clicker
-    public int clickRate = 1;
+    [HideInInspector] public int clickRate = 1;
     private float count = 0;
-
+    private int currentClickLevel = 1;
+    [SerializeField] private Button buttonUpgradeClick;
+    [SerializeField] private TextMeshProUGUI UpgradeText;
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -50,6 +52,18 @@ public class GameManager : MonoBehaviour
         buttonGrowRate.onClick.AddListener(() => UpgradeStat(Stat.GrowRate));
         buttonSpreadRate.onClick.AddListener(() => UpgradeStat(Stat.SpreadRate));
         buttonPointsGain.onClick.AddListener(() => UpgradeStat(Stat.PointsGain));
+
+        clickRate = currentClickLevel;//Fib(currentClickLevel);
+        UpdateUI();
+    }
+
+    public void UpgradeClick()
+    {
+        count -= Mathf.Pow(2, currentClickLevel);
+        currentClickLevel++;
+        clickRate = currentClickLevel;// Fib(currentClickLevel);
+        UpdateUI();
+
     }
 
     public void AddPoints(float value =1f)
@@ -66,6 +80,8 @@ public class GameManager : MonoBehaviour
     private void UpdateUI()
     {
         upText.text = "Points: " + Mathf.FloorToInt(count);
+        buttonUpgradeClick.gameObject.SetActive( count >= Mathf.Pow(2, currentClickLevel));
+        UpgradeText.text = "Social Media Shares: " + clickRate;
     }
 
     public int GetPoints() { return Mathf.FloorToInt(count); }
@@ -127,5 +143,20 @@ public class GameManager : MonoBehaviour
         currentNode.TryUpgrade(type);
         UpgradesPanel.GetComponent<CityUpgradePanel>().UpdatePanel(currentNode);
         EnableButtons();
+    }
+
+
+    public static int Fib(int n)
+    {
+        if (n <= 1) return n;
+
+        int a = 0, b = 1;
+        for (int i = 2; i <= n; i++)
+        {
+            int next = a + b;
+            a = b;
+            b = next;
+        }
+        return b;
     }
 }
