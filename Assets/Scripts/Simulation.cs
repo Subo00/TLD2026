@@ -17,7 +17,7 @@ public class Simulation : MonoBehaviour
     float timer;
 
     public float chaos;           
-    public float chaosGoal = 0.8f;
+    public float chaosGoal = 0.9f;
     public int chaosCounter = 0;
 
     public bool gameStarted = false;
