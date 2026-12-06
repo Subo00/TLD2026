@@ -8,10 +8,12 @@ public struct NodeData
     public string name;
     public float growRate;
     public float spreadRate;
+    public float defense;
     public void SetData()
     {
         growRate = 0f;
         spreadRate = 0f;
+        defense = 0f;
     }
 }
 
@@ -23,8 +25,8 @@ public class Node : MonoBehaviour, IPointerClickHandler
 
     public int numOfPeople = 10000;
     [Range(0f, 1f)] public float chaos;
-    public float dropRate = 0.3f;
 
+    public float[] thresholdCheck;
     // internal float so slow rates still accumulate
     float affected = 0f;
     float incomingChaos = 0f;
@@ -32,9 +34,13 @@ public class Node : MonoBehaviour, IPointerClickHandler
     float grow = 0f;
     GameManager gameManager;
 
+    float losePerTick = 0f;
+    float constLoseRate = 0f;
+    float protect = 0f;
+
     public UpgradeTable upgradeTable;   // same asset on every node (or a variant)
     int[] levels;                       // one entry per Stat, stays with the node
-
+    private float perClick = 1f;
     public int numOfAffectedPeople => Mathf.FloorToInt(affected);
 
     //messages
@@ -74,12 +80,37 @@ public class Node : MonoBehaviour, IPointerClickHandler
     
         if(e.button == PointerEventData.InputButton.Right)
         {
-            gameManager.ShowNodePanel(this);
+            //gameManager.ShowNodePanel(this);
+            if (Simulation.Instance.chaos >= 0.6f && chaos >= 0.9f)
+                protect = 2; 
+            else if (Simulation.Instance.chaos >= 0.4f && chaos >= 0.9f)
+                protect = 1f;
+            
         }
         else if(e.button == PointerEventData.InputButton.Left)
         {
-            gameManager.Click();
-            affected += gameManager.clickRate;
+            //gameManager.Click();
+            //Apply();
+
+            affected += perClick;
+            chaos = affected / numOfPeople;
+            UpdateColor();
+
+            if (chaos >= thresholdCheck[chaosStage])
+            {
+                UIMessageHandler.Instance.ShowMessage(messages[chaosStage]);
+                //constLoseRate = GameManager.Fib(7 + chaosStage);
+                
+                chaosStage++;
+                if (chaosStage == 3 || chaosStage == 5)
+                    constLoseRate++;
+                else if (chaosStage == 1 || chaosStage == 2 || chaosStage == 4)
+                    perClick++;
+
+                Debug.Log("chaos stage " + chaosStage);
+            }
+
+            
         }
     }
 
@@ -129,13 +160,14 @@ public class Node : MonoBehaviour, IPointerClickHandler
     public void Tick()
     {
         grow = gameManager.clickRate * nodeData.growRate;
-        
+        losePerTick = constLoseRate - protect;
+
         foreach(var n in neighbors)
         {
             n.incomingChaos += gameManager.clickRate * nodeData.spreadRate;
         }
 
-        pointsTreahshold += dropRate;
+        //pointsTreahshold += dropRate;
         
     }
 
@@ -150,34 +182,31 @@ public class Node : MonoBehaviour, IPointerClickHandler
     public void Apply()
     {
 
-        gameManager.AddPoints(grow);
-        gameManager.AddPoints(incomingChaos);
 
-
-        affected += grow;
-        affected += incomingChaos;
+        //Debug.Log("lose per tick" + losePerTick);
+        affected -= Mathf.Clamp(losePerTick, 0f, losePerTick);
         affected = Mathf.Clamp(affected, 0f, numOfPeople);
 
-        grow = 0f;
-        incomingChaos = 0f;
+        losePerTick = 0f;
 
         chaos = affected / numOfPeople;
         UpdateColor();
         //Debug.Log("Affected " + affected);
         //Debug.Log("chaos " + chaos);
 
+
+        /*
         if(chaos >= 0.2f*(chaosStage + 1))
         {
             UIMessageHandler.Instance.ShowMessage(messages[chaosStage]);
+            //constLoseRate = GameManager.Fib(7 + chaosStage);
             chaosStage++;
-        }
+            if(chaosStage == 3 || chaosStage == 5)
+            constLoseRate++;
+        }*/
 
-        while (pointsTreahshold > 1f)
-        {
-            pointsTreahshold -= 1f;
-            DropPoint();
-        }
     }
+
 
     void OnDrawGizmos()
     {
