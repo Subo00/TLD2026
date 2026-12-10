@@ -20,6 +20,7 @@ public class SquishOnClick : MonoBehaviour, IPointerDownHandler
 
     public void OnPointerDown(PointerEventData e)
     {
+        if (Time.deltaTime == 0f) return;
         squish = 1f;       // snap to squished, recovery happens in Update
         velocity = 0f;
     }

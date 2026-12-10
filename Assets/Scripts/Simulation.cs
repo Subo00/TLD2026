@@ -18,11 +18,13 @@ public class Simulation : MonoBehaviour
 
     public float chaos;           
     public float chaosGoal = 1f;
-    public int chaosCounter = 0;
+    public float globalChaosNeeded = 0.5f;
+    public int globalLosePerTick = 0;
 
     public bool gameStarted = false;
     public bool panicStarted = false;
 
+    public int lockedCountries = 0;
 
     private void Awake()
     {
@@ -56,8 +58,31 @@ public class Simulation : MonoBehaviour
     {
         chaos = nodes.Average(n => n.chaos);
         chaosText.text = "GLOBAL CHAOS " + (chaos * 100f).ToString("F0") + "%";
-        if (chaos >= chaosGoal) EndMessage(true);
-        if (panicStarted && chaos < 0.04f) EndMessage(false);
+    }
+
+
+    public void LockCountry()
+    {
+        lockedCountries++;
+        globalChaosNeeded += 0.1f;
+        globalLosePerTick++;
+        if (lockedCountries == 1)
+        {
+            UIMessageHandler.Instance.ShowMessage("You've locked your first country\n" +
+                                                 "Congradulations! Now the rest of the world\n" +
+                                                 "is fighting for the truth!\n" +
+                                                 "[you lose 1 lie per second in every coutnry every]\n" +
+                                                 "[global chaos needed increesed by 10%]");
+        }
+        else if(lockedCountries == 5)
+        {
+            EndMessage(true);
+        }
+        else
+        {
+            UIMessageHandler.Instance.ShowMessage($"[you lose {globalLosePerTick} lie per second in every coutnry]\n" +
+                                                 "[global chaos needed increesed by 10%]");
+        }
     }
 
     private void EndMessage(bool isWin)

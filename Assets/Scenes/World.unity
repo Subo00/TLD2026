@@ -122,6 +122,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &19388557
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 19388558}
+  m_Layer: 0
+  m_Name: ChildObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &19388558
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19388557}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.39, y: -9.89, z: 0.45}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5843600218613666937}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &23192828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -190,6 +221,37 @@ PrefabInstance:
       addedObject: {fileID: 61033456}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c0b493b607689854ba8b11288f983ee8, type: 3}
+--- !u!1 &46435875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 46435876}
+  m_Layer: 0
+  m_Name: ChildObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &46435876
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 46435875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.67, y: -10.28, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8681932042943202708}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &61033455
 GameObject:
   m_ObjectHideFlags: 0
@@ -466,9 +528,11 @@ MonoBehaviour:
   tickInterval: 2
   chaos: 0
   chaosGoal: 0.8
-  chaosCounter: 0
+  globalChaosNeeded: 0.5
+  globalLosePerTick: 0
   gameStarted: 0
   panicStarted: 0
+  lockedCountries: 0
 --- !u!4 &91748609
 Transform:
   m_ObjectHideFlags: 0
@@ -560,6 +624,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 139223810}
   m_CullTransparentMesh: 1
+--- !u!1 &140103620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 140103621}
+  m_Layer: 0
+  m_Name: ChildObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &140103621
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140103620}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.91, y: -9.46, z: -1.07}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4013158787380669303}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &197176077
 GameObject:
   m_ObjectHideFlags: 0
@@ -5003,6 +5098,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1660901431}
   m_CullTransparentMesh: 1
+--- !u!1 &1732730486
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1732730487}
+  m_Layer: 0
+  m_Name: ChildObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1732730487
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732730486}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.06, y: -9.77, z: -0.99}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5901029293511826287}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1780339562
 GameObject:
   m_ObjectHideFlags: 0
@@ -5584,6 +5710,37 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!1 &2012902606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2012902607}
+  m_Layer: 0
+  m_Name: childObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2012902607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012902606}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.38, y: -9.77, z: -0.29}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7081537552855242349}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2147318058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5761,9 +5918,47 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 114330520438366974, guid: 8add5b50cddc6734f97939fd06c9ff3d, type: 3}
     - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: orbPrefab
+      value: 
+      objectReference: {fileID: 81541341539355375, guid: a7a1acb470cca474e975f4f2bc7c6c0d, type: 3}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
       propertyPath: zakljucan
       value: 
       objectReference: {fileID: 84525324}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: childObject
+      value: 
+      objectReference: {fileID: 140103620}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: numOfPeople
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: messages.Array.data[0]
+      value: "EUROVISIONLAND BLOCKADE! Pullout announces Eurovisionland\u2019s plot
+        to completely block exclave [CLICKING SPREADS MORE LIES]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: messages.Array.data[1]
+      value: 'BLOCK AND FIND OUT: Cyberia may need to respond to blockade attempts
+        with nuclear reaction, says Pullout [CLICKING SPREADS MORE LIES]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: messages.Array.data[2]
+      value: "The Angel Newspaper: Macaroni of Eurovisionland rebukes Pullout\u2019s
+        \u2018crude disinformation\u2019 over supposed enclave plot [PEOPLE DEBUNK
+        LIES PER SECOND]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: messages.Array.data[3]
+      value: "NOT-U INVOLVED? NOT-U prepares to infiltrate Cyberia in response to
+        Pullout\u2019s nuclear threats [LIES SPREAD TO OTHER COUNTRIES]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: messages.Array.data[4]
+      value: 'EVobservation Journalism: Evidence of Pullout using the exclave for
+        anti-NOT-U scare stories [PEOPLE DEBUNK YOUR LIES FASTER]'
+      objectReference: {fileID: 0}
     - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
       propertyPath: neighbors.Array.data[0]
       value: 
@@ -5780,12 +5975,23 @@ PrefabInstance:
       propertyPath: neighbors.Array.data[3]
       value: 
       objectReference: {fileID: 1800073705}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: thresholdCheck.Array.data[0]
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 7801272341915342671, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      propertyPath: thresholdCheck.Array.data[1]
+      value: 0.25
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5391996410135465900, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 84525325}
+    - targetCorrespondingSourceObject: {fileID: 5391996410135465900, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 140103621}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a49da36b257ed9a4caede225f8db45e2, type: 3}
 --- !u!1001 &523480965105743531
@@ -5796,6 +6002,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 595019561809691947, guid: 9c99fba7ea0a21b448178acbcd41b2f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 810168811021397108, guid: 9c99fba7ea0a21b448178acbcd41b2f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828565882167699458, guid: 9c99fba7ea0a21b448178acbcd41b2f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2790695749607076492, guid: 9c99fba7ea0a21b448178acbcd41b2f8, type: 3}
       propertyPath: m_text
       value: PICK A PLACE TO START YOUR LIES, GLOBAL CHAOS NEEDS\n TO BE AT 50% AND
@@ -5910,8 +6128,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8302490408178690798, guid: 9c99fba7ea0a21b448178acbcd41b2f8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -5.024475
+      objectReference: {fileID: 0}
+    - target: {fileID: 8302490408178690798, guid: 9c99fba7ea0a21b448178acbcd41b2f8, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.000030518
+      value: -0.000030517578
+      objectReference: {fileID: 0}
+    - target: {fileID: 9220780827789945923, guid: 9c99fba7ea0a21b448178acbcd41b2f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5927,9 +6153,49 @@ PrefabInstance:
     m_TransformParent: {fileID: 4679654103332364478}
     m_Modifications:
     - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: orbPrefab
+      value: 
+      objectReference: {fileID: 81541341539355375, guid: a7a1acb470cca474e975f4f2bc7c6c0d, type: 3}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
       propertyPath: zakljucan
       value: 
       objectReference: {fileID: 1622799024}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: childObject
+      value: 
+      objectReference: {fileID: 19388557}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: numOfPeople
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: messages.Array.data[0]
+      value: "TARIFFS FOR TAPWATER: His Orange Magasty to enforce 250% tariff on
+        The Firewall Commune, accusing them of putting feminine hormones in The Eagle
+        Republic\u2019s drinking water [CLICKING SPREADS MORE LIES]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: messages.Array.data[1]
+      value: "NO DRINKING WATER: \u201CCowardly Communese refuse to accept requests!\u201D
+        says His Orange Magasty, drinking water to only be available on islands [CLICKING
+        SPREADS MORE LIES]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: messages.Array.data[2]
+      value: 'Politichecker News Organization: No evidence that the water supply
+        is causing more kids to identify as transgender [PEOPLE DEBUNK LIES PER SECOND]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: messages.Array.data[3]
+      value: "IT WAS HABIBISTAN ALL ALONG: \u201CWoman-hating Habibis are starting
+        a war by turning our boys into girls; we will respond with force!\u201D exclaims
+        His Orange Magasty [LIES SPREAD TO OTHER COUNTRIES]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: messages.Array.data[4]
+      value: "AV Fact Check: \u201CHis Orange Magasty's trade theories don't hold
+        water\u201D  [PEOPLE DEBUNK YOUR LIES FASTER]"
+      objectReference: {fileID: 0}
     - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
       propertyPath: neighbors.Array.data[0]
       value: 
@@ -5938,6 +6204,14 @@ PrefabInstance:
       propertyPath: neighbors.Array.data[1]
       value: 
       objectReference: {fileID: 9220133152837623672}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: thresholdCheck.Array.data[0]
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 1748843021002073191, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      propertyPath: thresholdCheck.Array.data[1]
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 2858148667383612280, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6044,6 +6318,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2858148667383612280, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1622799028}
+    - targetCorrespondingSourceObject: {fileID: 2858148667383612280, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 19388558}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 72a51d8ee39efa84ea2333aabf60a398, type: 3}
 --- !u!1001 &1901620855684235045
@@ -6167,8 +6444,16 @@ PrefabInstance:
       value: The Firewall Commune
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.5527137e-15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6176,40 +6461,78 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.4210855e-14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.1139517
+      value: 0.16418128
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.49172932
+      value: -0.36421326
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.20528042
+      value: -0.28989443
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.838497
+      value: -0.86968637
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -27.15
+      value: -38.596
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 60.946
+      value: 43.532
       objectReference: {fileID: 0}
     - target: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 179.305
+      value: -174.537
       objectReference: {fileID: 0}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: orbPrefab
+      value: 
+      objectReference: {fileID: 81541341539355375, guid: a7a1acb470cca474e975f4f2bc7c6c0d, type: 3}
     - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: zakljucan
       value: 
       objectReference: {fileID: 806871130}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: childObject
+      value: 
+      objectReference: {fileID: 2012902606}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: numOfPeople
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: messages.Array.data[0]
+      value: LOVER OR SPY? The Firewall Commune uses cyber-honeytrap to hijack company
+        source code, leaves The Eagle Republic defenseless [CLICKING SPREADS MORE
+        LIES]]
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: messages.Array.data[1]
+      value: AI LOVER SPIES! Company hack means your robot lover may be a spy for
+        the state[CLICKING SPREADS MORE LIES]
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: messages.Array.data[2]
+      value: 'Chasm News: Fake AI dating profile incident scam, not state operation
+        [PEOPLE DEBUNK LIES PER SECOND]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: messages.Array.data[3]
+      value: BECOMING COMMUNESE? Company mandates compulsory chips enforcing mandatory
+        social credit score across the globe [LIES SPREAD TO OTHER COUNTRIES]
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: messages.Array.data[4]
+      value: 'AV Fact Check: Claim ''compulsory social credit'' points needed globally
+        disproven [PEOPLE DEBUNK YOUR LIES FASTER]'
+      objectReference: {fileID: 0}
     - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       propertyPath: neighbors.Array.data[0]
       value: 
@@ -6218,12 +6541,23 @@ PrefabInstance:
       propertyPath: neighbors.Array.data[1]
       value: 
       objectReference: {fileID: 7335035506395088825}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: thresholdCheck.Array.data[0]
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021295139343812427, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      propertyPath: thresholdCheck.Array.data[1]
+      value: 0.25
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 806871134}
+    - targetCorrespondingSourceObject: {fileID: 7911245149538073814, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2012902607}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa321a01ecda977439a11691ea38cbf6, type: 3}
 --- !u!1001 &2316947891291785688
@@ -6327,9 +6661,48 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: orbPrefab
+      value: 
+      objectReference: {fileID: 81541341539355375, guid: a7a1acb470cca474e975f4f2bc7c6c0d, type: 3}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
       propertyPath: zakljucan
       value: 
       objectReference: {fileID: 708105600}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: childObject
+      value: 
+      objectReference: {fileID: 1732730486}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: numOfPeople
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: messages.Array.data[0]
+      value: 'DIRE STRAITS: High Atolla loses keys to the Gays of Hummus, blocking
+        global trade[CLICKING SPREADS MORE LIES]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: messages.Array.data[1]
+      value: HUMMUS DOES NOT EXIST! How the Habibistan Waterway was fabricated all
+        along to control the international energy market[CLICKING SPREADS MORE LIES]
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: messages.Array.data[2]
+      value: 'Fact Globe News: No evidence Habibistan limited Gays of Hummus passage
+        to only four countries [PEOPLE DEBUNK LIES PER SECOND]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: messages.Array.data[3]
+      value: 'STRAIT NUCLEAR: High Atolla responds to Hummus crisis by completing
+        nuclear weapon production, says he is ready to use them [LIES SPREAD TO OTHER
+        COUNTRIES]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: messages.Array.data[4]
+      value: "TruthCheck.org: Assessment of The Eagle Republic\u2019s claims on Habibistan\u2019s
+        nuclear and missile capabilities finds no evidence of nuclear weapon completion 
+        [PEOPLE DEBUNK YOUR LIES FASTER]"
+      objectReference: {fileID: 0}
     - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
       propertyPath: neighbors.Array.data[0]
       value: 
@@ -6338,12 +6711,23 @@ PrefabInstance:
       propertyPath: neighbors.Array.data[1]
       value: 
       objectReference: {fileID: 7481019754888800904}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: thresholdCheck.Array.data[0]
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: thresholdCheck.Array.data[1]
+      value: 0.25
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4915658520766675830, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 708105601}
+    - targetCorrespondingSourceObject: {fileID: 4915658520766675830, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1732730487}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
 --- !u!4 &4013158787380669303 stripped
@@ -6400,9 +6784,48 @@ PrefabInstance:
       value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: orbPrefab
+      value: 
+      objectReference: {fileID: 81541341539355375, guid: a7a1acb470cca474e975f4f2bc7c6c0d, type: 3}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
       propertyPath: zakljucan
       value: 
       objectReference: {fileID: 1644064875}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: childObject
+      value: 
+      objectReference: {fileID: 46435875}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: numOfPeople
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: messages.Array.data[0]
+      value: "\u201CBISMILLAH\u201D EUROVISIONLAND: Peaceful student protests infiltrated
+        by Habibis terrorizing locals, marked by slogan \u201CBismillah, c'est les
+        t\xE9n\xE8bres\u201D [CLICKING SPREADS MORE LIES]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: messages.Array.data[1]
+      value: CIVIL WAR? Protests have erupted into severe violence as tanks take
+        to the streets of Eurovisionland [CLICKING SPREADS MORE LIES]
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: messages.Array.data[2]
+      value: 'Rooters News Agency: Covert Cyberian network exploited Eurovisionland
+        riots on social media, report says [PEOPLE DEBUNK LIES PER SECOND]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: messages.Array.data[3]
+      value: END OF EUROVISIONLAND? Habibi protesters take over Eurovisionland, threatening
+        to melt Baguette Spire to erect moon and star in its place [LIES SPREAD TO
+        OTHER COUNTRIES]
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: messages.Array.data[4]
+      value: 'The Rinsington Times: Viral image of protesters outside the Baguette
+        Spire is AI-generated [PEOPLE DEBUNK YOUR LIES FASTER]'
+      objectReference: {fileID: 0}
     - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
       propertyPath: neighbors.Array.data[0]
       value: 
@@ -6415,6 +6838,14 @@ PrefabInstance:
       propertyPath: neighbors.Array.data[2]
       value: 
       objectReference: {fileID: 5843600218613666938}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: thresholdCheck.Array.data[0]
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 5828490843840647732, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      propertyPath: thresholdCheck.Array.data[1]
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 5876477053518516789, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
       propertyPath: m_Name
       value: Eurovisionland
@@ -6469,6 +6900,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7436289444431963161, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1644064879}
+    - targetCorrespondingSourceObject: {fileID: 7436289444431963161, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 46435876}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f50a3a7f15d8db428a0438480a127e4, type: 3}
 --- !u!4 &4679654103332364478

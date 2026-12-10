@@ -58,6 +58,34 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
 
     private bool isLooping = false;
 
+    public GameObject childObject;
+
+
+    [SerializeField] SpreadOrb orbPrefab;
+    bool isSpreading;
+
+    public void AddAffected(float amount)
+    {
+        affected = Mathf.Clamp(affected + amount, 0f, numOfPeople);
+        chaos = affected / numOfPeople;
+        UpdateColor();
+        CheckThresholds();
+    }
+
+    void CheckThresholds()
+    {
+        if (chaosStage >= thresholdCheck.Length || chaos < thresholdCheck[chaosStage]) return;
+
+        bool isGood = chaosStage == 2 || chaosStage == 4 ? true : false;
+
+        UIMessageHandler.Instance.ShowMessage(messages[chaosStage], isGood ? MessageMood.Positive : MessageMood.Negative);
+        chaosStage++;
+
+        if (chaosStage == 1 || chaosStage == 2) perClick++;
+        else if (chaosStage == 3 || chaosStage == 5) constLoseRate += 2;
+        else if (chaosStage == 4) isSpreading = true;
+    }
+
     void Awake()
     {
         levels = new int[System.Enum.GetValues(typeof(Stat)).Length];
@@ -79,7 +107,7 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     private void Update()
     {
 
-        if (Simulation.Instance.chaos >= 0.5f && chaos >= 0.95f && protect == 0f)
+        if (Simulation.Instance.chaos >= Simulation.Instance.globalChaosNeeded && chaos >= 0.95f && protect == 0f)
         {
             lokot.SetActive(true);
         }
@@ -105,10 +133,11 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
         if(e.button == PointerEventData.InputButton.Right)
         {
             if (Time.deltaTime == 0f) return;
-            if (Simulation.Instance.chaos >= 0.5f && chaos >= 0.90f && protect == 0f)
+            if (Simulation.Instance.chaos >= Simulation.Instance.globalChaosNeeded && chaos >= 0.95f && protect == 0f)
             {
                 protect = 1000;
                 zakljucan.SetActive(true);
+                Simulation.Instance.LockCountry();
             }
 
 
@@ -125,38 +154,11 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
 
             chaos = affected / numOfPeople;
             UpdateColor();
-
-            if (chaos >= thresholdCheck[chaosStage])
-            {
-                UIMessageHandler.Instance.ShowMessage(messages[chaosStage]);
-                //constLoseRate = GameManager.Fib(7 + chaosStage);
-                
-                chaosStage++;
-                if (chaosStage == 3 || chaosStage == 5)
-                    constLoseRate +=2;
-                else if (chaosStage == 2 || chaosStage == 4)
-                    perClick++;
-
-                Debug.Log("chaos stage " + chaosStage);
-            }
+            CheckThresholds();
+            
 
         }
     }
-
-    void SetStartingNode()
-    {
-        levels[(int)Stat.ClickRate] = 1;
-        levels[(int)Stat.GrowRate] = 1;
-        levels[(int)Stat.Undetectability] = 1;
-        levels[(int)Stat.PointsGain] = 1;
-        levels[(int)Stat.ConstSpreadRate] = 1;
-        levels[(int)Stat.SpreadRate] = 1;
-        RefreshData();
-    }
-
-
-
-    public int GetLevel(Stat s) => levels[(int)s];
 
     public int NextCost(Stat s) => upgradeTable.GetNextCost(s, levels[(int)s]);   // -1 = maxed
 
@@ -168,20 +170,12 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
         return true;
     }
 
-   
-
-    void RefreshData()
-    {
-        nodeData.growRate = upgradeTable.GetValue(Stat.GrowRate, levels[(int)Stat.GrowRate]);
-        nodeData.spreadRate = upgradeTable.GetValue(Stat.SpreadRate, levels[(int)Stat.SpreadRate]);
-    }
-
     public void Tick()
     {
-        losePerTick = constLoseRate - protect;
-
-        //pointsTreahshold += dropRate;
-        
+        losePerTick = constLoseRate + Simulation.Instance.globalLosePerTick - protect;
+        if (isSpreading)
+            foreach (var n in neighbors)
+                Instantiate(orbPrefab).Launch(this, n);
     }
 
     void UpdateColor()
@@ -196,8 +190,6 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
 
     public void Apply()
     {
-
-
         //Debug.Log("lose per tick" + losePerTick);
         affected -= Mathf.Clamp(losePerTick, 0f, losePerTick);
         affected = Mathf.Clamp(affected, 0f, numOfPeople);
@@ -206,29 +198,8 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
 
         chaos = affected / numOfPeople;
         UpdateColor();
-        //Debug.Log("Affected " + affected);
-        //Debug.Log("chaos " + chaos);
-
-
-        /*
-        if(chaos >= 0.2f*(chaosStage + 1))
-        {
-            UIMessageHandler.Instance.ShowMessage(messages[chaosStage]);
-            //constLoseRate = GameManager.Fib(7 + chaosStage);
-            chaosStage++;
-            if(chaosStage == 3 || chaosStage == 5)
-            constLoseRate++;
-        }*/
+       
 
     }
-
-
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.gray;
-        foreach (var n in neighbors)
-            if (n) Gizmos.DrawLine(transform.position, n.transform.position);
-    }
-
    
 }

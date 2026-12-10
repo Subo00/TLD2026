@@ -2,6 +2,6 @@ using UnityEngine;
 
 public class Planet : MonoBehaviour
 {
-    public static Planet Instance;
-    void Awake() => Instance = this;
+    public static Transform Center { get; private set; }
+    void Awake() => Center = transform;
 }
