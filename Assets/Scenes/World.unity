@@ -6712,6 +6712,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7481019754888800904}
     - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
+      propertyPath: neighbors.Array.data[2]
+      value: 
+      objectReference: {fileID: 1800073705}
+    - target: {fileID: 8500070093318705651, guid: 69a386695a949a341b26d060c9fb6bf2, type: 3}
       propertyPath: thresholdCheck.Array.data[0]
       value: 0.05
       objectReference: {fileID: 0}
