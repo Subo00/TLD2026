@@ -54,6 +54,7 @@ public class GameManager : MonoBehaviour
         buttonPointsGain.onClick.AddListener(() => UpgradeStat(Stat.PointsGain));
 
         clickRate = currentClickLevel;//Fib(currentClickLevel);
+        Time.timeScale = 1f;
     }
 
     public void UpgradeClick()

@@ -41,6 +41,7 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     public int numOfAffectedPeople => Mathf.FloorToInt(affected);
 
     [SerializeField] private GameObject lokot;
+    [SerializeField] private GameObject zakljucan;
 
     //messages
     int chaosStage = 0;
@@ -78,10 +79,10 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     private void Update()
     {
 
-        if (Simulation.Instance.chaos >= 0.4f && chaos >= 0.9f && protect == 0f)
+        if (Simulation.Instance.chaos >= 0.5f && chaos >= 0.95f && protect == 0f)
+        {
             lokot.SetActive(true);
-        else if (Simulation.Instance.chaos >= 0.6f && chaos >= 0.95f && protect == 1f)
-            lokot.SetActive(true);
+        }
         else
             lokot.SetActive(false);
 
@@ -103,18 +104,18 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     
         if(e.button == PointerEventData.InputButton.Right)
         {
-            //gameManager.ShowNodePanel(this);
-            if (Simulation.Instance.chaos >= 0.4f && chaos >= 0.9f && protect == 0f)
-                protect = 1f;
+            if (Time.deltaTime == 0f) return;
+            if (Simulation.Instance.chaos >= 0.5f && chaos >= 0.90f && protect == 0f)
+            {
+                protect = 1000;
+                zakljucan.SetActive(true);
+            }
 
 
-            if (Simulation.Instance.chaos >= 0.6f && chaos >= 0.95f && protect == 1f)
-                protect = 2; 
-            
-            
         }
         else if(e.button == PointerEventData.InputButton.Left)
         {
+            if (Time.deltaTime == 0f) return;
             //gameManager.Click();
             //Apply();
 
@@ -132,8 +133,8 @@ public class Node : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
                 
                 chaosStage++;
                 if (chaosStage == 3 || chaosStage == 5)
-                    constLoseRate += 3;
-                else if (chaosStage == 1 || chaosStage == 2 || chaosStage == 4)
+                    constLoseRate +=2;
+                else if (chaosStage == 2 || chaosStage == 4)
                     perClick++;
 
                 Debug.Log("chaos stage " + chaosStage);
